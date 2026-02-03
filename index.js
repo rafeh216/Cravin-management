@@ -21,9 +21,9 @@ mongoose.connect(process.env.MONGO_URI)
     .catch((err) => console.error("❌ MongoDB connection error:", err));
 
 // Routes
-app.use('/api/expenses', require('./routes/expenseRoutes'));
-app.use('/api/sales', require('./routes/salesRoutes'));
-app.use('/api/analytics', require('./routes/analyticsRoutes'));
+app.use('/api/expenses', require('./Server/routes/expenseRoutes'));
+app.use('/api/sales', require('./Server/routes/salesRoutes'));
+app.use('/api/analytics', require('./Server/routes/analyticsRoutes'));
 
 // Root Route
 app.get('/', (req, res) => {
