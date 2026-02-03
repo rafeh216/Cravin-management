@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  /* --- 1. CORE BRAND PALETTE --- */
+  --color-gold: #c59d5f;
+  --color-black: #0a0a0a;
+  --color-gray: #1f1f1f;
+
+  /* --- 2. TYPOGRAPHY --- */
+  --font-sans: "Montserrat", ui-sans-serif, system-ui;
+  --font-serif: "Cinzel", ui-serif, Georgia;
+
+  /* --- 3. PREMIUM ANIMATIONS --- */
+  --animate-fade-up: fadeInUp 0.8s ease-out forwards;
+  --animate-line: revealLine 1.2s ease-out forwards;
+  --animate-slow-zoom: slowZoom 20s linear infinite alternate;
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes revealLine {
+    from {
+      width: 0%;
+    }
+
+    to {
+      width: 100px;
+    }
+  }
+
+  @keyframes slowZoom {
+    from {
+      transform: scale(1);
+    }
+
+    to {
+      transform: scale(1.15);
+    }
+  }
+}
+
+/* --- 4. BROWSER OVERRIDES & UTILITIES --- */
+@layer base {
+  body {
+    background-color: var(--color-black);
+    color: white;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  /* Force browsers to stop injecting white/blue backgrounds on inputs */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: white !important;
+    -webkit-box-shadow: 0 0 0px 1000px var(--color-black) inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(197, 157, 95, 0.15);
+  }
+
+  /* The "Carnivore" Selection Style */
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-black);
+  }
+}
