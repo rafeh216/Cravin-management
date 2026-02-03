@@ -25,8 +25,8 @@ const OwnerDashboard = () => {
         try {
             setLoading(true);
             const [salesRes, expRes] = await Promise.all([
-                axios.get('http://localhost:5000/api/sales/ledger/all', { headers: { username: user.username, password: user.password } }),
-                axios.get('http://localhost:5000/api/expenses/all', { headers: { username: user.username, password: user.password } })
+                axios.get('https://cravin-management.onrender.com/api/sales/ledger/all', { headers: { username: user.username, password: user.password } }),
+                axios.get('https://cravin-management.onrender.com/api/expenses/all', { headers: { username: user.username, password: user.password } })
             ]);
 
             // 1. Process Daily Data for Selected Month

@@ -37,7 +37,7 @@ const ExpenseList = () => {
     const fetchAndGroupExpenses = async () => {
         try {
             setLoading(true);
-            const res = await axios.get('http://localhost:5000/api/expenses/all', {
+            const res = await axios.get('https://cravin-management.onrender.com/api/expenses/all', {
                 headers: { username: user.username, password: user.password }
             });
 
@@ -76,7 +76,7 @@ const ExpenseList = () => {
         }
 
         try {
-            await axios.post('http://localhost:5000/api/expenses/add', formData, {
+            await axios.post('https://cravin-management.onrender.com/api/expenses/add', formData, {
                 headers: { username: user.username, password: user.password }
             });
             setMessage({ text: 'SUCCESS: ENTRY SECURED IN VAULT', isError: false });
@@ -99,7 +99,7 @@ const ExpenseList = () => {
     const handleDelete = async (id) => {
         if (!window.confirm("PERMANENTLY DELETE FROM VAULT?")) return;
         try {
-            await axios.delete(`http://localhost:5000/api/expenses/${id}`, {
+            await axios.delete(`https://cravin-management.onrender.com/api/expenses/${id}`, {
                 headers: { username: user.username, password: user.password }
             });
             fetchAndGroupExpenses();

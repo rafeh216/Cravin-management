@@ -31,7 +31,7 @@ const SalesEntry = () => {
     const fetchAndGroupSales = async () => {
         try {
             setLoading(true);
-            const response = await axios.get(`http://localhost:5000/api/sales/ledger/all`, {
+            const response = await axios.get(`https://cravin-management.onrender.com/api/sales/ledger/all`, {
                 headers: { username: user.username, password: user.password }
             });
 
@@ -72,7 +72,7 @@ const SalesEntry = () => {
         e.preventDefault();
         setMessage({ text: '', isError: false });
         try {
-            await axios.post('http://localhost:5000/api/sales/add',
+            await axios.post('https://cravin-management.onrender.com/api/sales/add',
                 {
                     totalSales: Number(totalSales),
                     recordedBy: recordedBy,
