@@ -10,7 +10,7 @@ const ReportsPage = () => {
 
     const handleGenerate = async () => {
         try {
-            const response = await axios.get('https://cravin-management.onrender.com/api/reports/generate', {
+            const response = await axios.get('https://cravin-management-1.onrender.com/api/reports/generate', {
                 params: filters,
                 headers: { username: user.username, password: user.password }
             });
